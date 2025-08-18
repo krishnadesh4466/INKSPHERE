@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reader Login</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(to right, #2e003e 0%, #4b006e 50%, #ff4e84 100%);
+      background-attachment: fixed;
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .card {
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      background: #ffffff;
+      color: #000;
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: #ff4e84;
+      border-color: #ff4e84;
+    }
+
+    .btn-primary:hover {
+      background-color: #d93b70;
+      border-color: #d93b70;
+    }
+
+    .form-control.is-invalid:invalid {
+      border-color: #dc3545;
+      background-image: none;
+    }
+
+    .text-center a {
+      color: #ff4e84;
+      font-weight: 500;
+    }
+
+    .text-center a:hover {
+      color: #c53562;
+    }
+
+    .input-group-text {
+      background-color: #f1f1f1;
+      border: none;
+      border-radius: 5px 0 0 5px;
+    }
+
+    .form-control {
+      border-radius: 0 5px 5px 0;
+    }
+
+    .alert-danger {
+      background-color: #ffccd5;
+      color: #9b1c2f;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container d-flex align-items-center justify-content-center vh-100">
+    <div class="card shadow p-4" style="min-width: 350px; max-width: 400px; width: 100%;">
+      <div class="text-center mb-4">
+        <i class="bi bi-shield-lock" style="font-size: 2.5rem; color: #001f3f;"></i>
+        <h3 class="mt-2 text-dark">Reader Login</h3>
+      </div>
+
+      <div class="alert alert-danger d-none" id="error-message"></div>
+
+      <form id="readerLoginForm" method="POST" novalidate>
+        <div class="mb-3">
+          <label for="readerUsername" class="form-label text-dark">Username</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person"></i></span>
+            <input type="text" class="form-control" id="readerUsername" name="username" placeholder="Enter your username" required>
+          </div>
+          <div class="invalid-feedback">Please enter a valid username (at least 3 characters).</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="readerPassword" class="form-label text-dark">Password</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+            <input type="password" class="form-control" id="readerPassword" name="password" placeholder="Enter password" required pattern=".{8,}">
+          </div>
+          <div class="invalid-feedback">Password must be at least 8 characters long.</div>
+        </div>
+
+        <div class="mb-3 form-check">
+          <input type="checkbox" class="form-check-input" id="rememberReader">
+          <label class="form-check-label text-dark" for="rememberReader">Remember me</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 d-flex align-items-center justify-content-center gap-2">
+          <span>Login</span>
+          <span class="spinner-border spinner-border-sm d-none" id="loading-spinner" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <div class="text-center mt-3">
+        <a href="/reader/forgot-password" class="text-decoration-none">Forgot password?</a>
+      </div>
+
+      <div class="text-center mt-4">
+        <p class="text-dark mb-1">Not a reader yet?</p>
+        <a href="/reader-signup.html" class="text-decoration-none"><strong>Sign up as Reader</strong></a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- ✅ JavaScript to connect to backend -->
+  <script>
+  document.getElementById('readerLoginForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const username = document.getElementById('readerUsername').value.trim();
+    const password = document.getElementById('readerPassword').value;
+    const errorMessage = document.getElementById('error-message');
+    const submitButton = this.querySelector('button[type="submit"]');
+    const spinner = document.getElementById('loading-spinner');
+
+    errorMessage.classList.add('d-none');
+    errorMessage.textContent = '';
+    submitButton.disabled = true;
+    spinner.classList.remove('d-none');
+
+    try {
+      const response = await fetch('/reader/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`
+      });
+
+      if (response.redirected) {
+    	  sessionStorage.setItem("readerLoggedIn", "true");
+    	  sessionStorage.setItem("readerUsername", username);  // ✅ store reader name
+    	  window.location.href = "http://localhost:3000";
+
+      } else {
+        errorMessage.classList.remove('d-none');
+        errorMessage.textContent = 'Invalid login. Please try again.';
+      }
+    } catch (error) {
+      errorMessage.classList.remove('d-none');
+      errorMessage.textContent = 'Server error. Please try again later.';
+    }
+
+    spinner.classList.add('d-none');
+    submitButton.disabled = false;
+  });
+
+  document.getElementById('rememberReader').addEventListener('change', function () {
+    if (this.checked) {
+      document.cookie = "rememberReader=true; path=/; max-age=604800";
+    } else {
+      document.cookie = "rememberReader=; path=/; max-age=0";
+    }
+  });
+
+  // Show error if redirected with ?error=true
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("error")) {
+    const errorMessage = document.getElementById("error-message");
+    errorMessage.classList.remove("d-none");
+    errorMessage.textContent = "Invalid username or password.";
+  }
+</script>
+
+  
+</body>
+</html>

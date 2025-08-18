@@ -1,79 +1,229 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Online Magazine Hub</title>
-    <!-- ✅ Correct Bootstrap CSS CDN -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>InkSphere - Online Magazine</title>
+
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fdfcfc;
+    }
+    .navbar {
+      background: linear-gradient(to right, #000 , #6c757d ,#ff4757);
+    }
+    .navbar-brand span {
+      color: #ff4757;
+      font-weight: bold;
+    }
+    .navbar-nav .nav-link {
+      font-weight: 1000;
+    }
+    .trending {
+      background: linear-gradient(to right, #ff6b6b, #f06595);
+      color: white;
+      font-size: 1rem;
+      padding: 12px;
+      font-weight: bold;
+      text-shadow: 1px 1px #000;
+    }
+    .category-badge {
+      background-color: #6c757d;
+      color: white;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      border-radius: 4px;
+    }
+    .article-card {
+      margin-bottom: 30px;
+      transition: transform 0.3s;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background-color: white;
+    }
+    .article-card:hover {
+      transform: translateY(-5px);
+    }
+    .footer {
+      background: #2c3e50;
+      color: #ffffff;
+      padding: 30px 0;
+      text-align: center;
+    }
+    .category-list .list-group-item {
+      border-left: 5px solid #4ca1af;
+      font-weight: 500;
+    }
+    .section-title {
+      font-weight: bold;
+      border-left: 5px solid #ff4757;
+      padding-left: 10px;
+      font-size: 1.5rem;
+      margin-top: 40px;
+      margin-bottom: 20px;
+    }
+    .btn-gradient {
+      background: linear-gradient(45deg, #756bff, #f06595);
+      border: none;
+      color: white;
+    }
+    .btn-gradient:hover {
+      background: linear-gradient(45deg, #98f065, #ff6b6b);
+    }
+    .dropdown-item:hover {
+      background-color: #a04565;
+      color: whitesmoke;
+    }
+    .dropdown-menu {
+      background-color: #000 !important;
+    }
+    .dropdown-item {
+      color: #fff !important;
+    }
+    .dropdown-item:hover {
+      background-color: #343a40 !important;
+      color: #fff !important;
+    }
+    .article-icon {
+      font-size: 48px;
+      color: #ff4757;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+  </style>
 </head>
 <body>
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="#">Inksphere</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <a class="navbar-brand" href="#">InkSphere</a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarContent">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarContent">
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item"><a class="nav-link" href="/index.html">Home</a></li>
+      <li class="nav-item"><a class="nav-link text-white" href="http://localhost:3000/about">About</a></li>
+      <li class="nav-item"><a class="nav-link" href="http://localhost:3000/contact">Contact</a></li>
+      <li class="nav-item dropdown">
+        <a class="btn btn-outline-light dropdown-toggle" href="#" id="loginDropdown" role="button" data-toggle="dropdown">
+          Login
+        </a>
+        <div class="dropdown-menu dropdown-menu-right bg-dark text-light">
+          <a class="dropdown-item text-light" href="/admin-login.html">
+            <strong>Admin</strong><br><small>Manage site, users, and content</small>
+          </a>
+          <div class="dropdown-divider"></div>
+          <a class="dropdown-item text-light" href="/author-login.html">
+            <strong>Author</strong><br><small>Create and manage your articles</small>
+          </a>
+          <div class="dropdown-divider"></div>
+          <a class="dropdown-item text-light" href="/reader-login.html">
+            <strong>Reader</strong><br><small>Browse and enjoy articles</small>
+          </a>
         </div>
-    </nav>
+      </li>
+    </ul>
+  </div>
+</nav>
 
-    <!-- Hero Section -->
-    <header class="bg-light py-5 text-center">
-        <div class="container">
-            <h1 class="display-4">Welcome To INKSPHERE</h1>
-            <p class="lead">Explore a variety of magazines from different genres. Subscribe today!</p>
-        </div>
-    </header>
+<!-- Trending -->
+<div class="trending text-center">
+  <i class="fas fa-fire"></i> Explore tech, tales, and trends that shape your tomorrow.
+</div>
 
-    <!-- Magazine Cards -->
-    <div class="container mt-5">
-        <div class="row g-4">
-
-            <!-- Magazine 1 -->
-            <div class="col-md-4">
-                <div class="card h-100">
-                    <img src="https://via.placeholder.com/400x250?text=Tech+Today" class="card-img-top" alt="Tech Today">
-                    <div class="card-body">
-                        <h5 class="card-title">Tech Today</h5>
-                        <p class="card-text">Stay updated with the latest in technology and innovation.</p>
-                        <button class="btn btn-primary">Subscribe</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Magazine 2 -->
-            <div class="col-md-4">
-                <div class="card h-100">
-                    <img src="https://via.placeholder.com/400x250?text=Health+Weekly" class="card-img-top" alt="Health Weekly">
-                    <div class="card-body">
-                        <h5 class="card-title">Health Weekly</h5>
-                        <p class="card-text">Your go-to guide for health tips, wellness, and fitness news.</p>
-                        <button class="btn btn-primary">Subscribe</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Magazine 3 -->
-            <div class="col-md-4">
-                <div class="card h-100">
-                    <img src="https://via.placeholder.com/400x250?text=Fashion+Forward" class="card-img-top" alt="Fashion Forward">
-                    <div class="card-body">
-                        <h5 class="card-title">Fashion Forward</h5>
-                        <p class="card-text">Explore trends and timeless style from around the world.</p>
-                        <button class="btn btn-primary">Subscribe</button>
-                    </div>
-                </div>
-            </div>
-
-        </div>
+<!-- Articles & Sidebar -->
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-md-8">
+      <div class="section-title">📖 Featured Articles</div>
+      <div id="articles-container"></div>
     </div>
 
-    <!-- Footer -->
-    <footer class="bg-dark text-white text-center mt-5 py-3">
-        &copy; 2025 Inksphere. All rights reserved.
-    </footer>
+    <div class="col-md-4">
+      <div class="section-title">📚 Categories</div>
+      <ul class="list-group category-list" id="category-list"></ul>
+    </div>
+  </div>
+</div>
 
-    <!-- ✅ Correct Bootstrap JS CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Footer -->
+<div class="footer">
+  &copy; 2025 InkSphere Magazine | Designed with ❤️ for digital dreamers & manga lovers
+</div>
+
+<!-- JS -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  const fallbackIcons = {
+    "Tech": "fas fa-microchip",
+    "Lifestyle": "fas fa-leaf",
+    "Manga": "fas fa-book-open",
+    "Health": "fas fa-heartbeat",
+    "Sports": "fas fa-dumbbell",
+    "Entertainment": "fas fa-film",
+    "Cooking": "fas fa-utensils"
+  };
+
+  const articles = [
+    {
+      category: "Tech",
+      title: "The Rise of AI in Digital Publishing",
+      desc: "Discover how artificial intelligence is reshaping the way we create, curate, and consume content in the digital era..."
+    },
+    {
+      category: "Lifestyle",
+      title: "Minimalist Lifestyle: The New Normal",
+      desc: "Why more people are adopting minimalist living in the age of fast-paced consumerism..."
+    },
+    {
+      category: "Manga",
+      title: "Top 5 Shonen Manga That Shaped Generations",
+      desc: "From Naruto to One Piece, explore the cultural wave that changed youth storytelling forever..."
+    }
+  ];
+
+  const articlesContainer = document.getElementById("articles-container");
+
+  articles.forEach(article => {
+    const card = document.createElement("div");
+    card.className = "article-card";
+
+    const iconClass = fallbackIcons[article.category] || "fas fa-newspaper";
+
+    card.innerHTML = `
+      <div class="article-icon"><i class="${iconClass}"></i></div>
+      <span class="category-badge">${article.category}</span>
+      <h3 class="mt-2">${article.title}</h3>
+      <p>${article.desc}</p>
+    `;
+    articlesContainer.appendChild(card);
+  });
+
+  const categories = [
+    { iconClass: "fas fa-microchip", name: "Tech", count: 6 },
+    { iconClass: "fas fa-spa", name: "Lifestyle", count: 6 },
+    { iconClass: "fas fa-heartbeat", name: "Health", count: 6 },
+    { iconClass: "fas fa-dumbbell", name: "Sports", count: 6 },
+    { iconClass: "fas fa-film", name: "Entertainment", count: 6 },
+    { iconClass: "fas fa-utensils", name: "Cooking", count: 6 }
+  ];
+
+  const categoryList = document.getElementById("category-list");
+  categories.forEach(cat => {
+    const li = document.createElement("li");
+    li.className = "list-group-item d-flex justify-content-between align-items-center";
+    li.innerHTML = `<i class="${cat.iconClass} mr-2"></i> ${cat.name} <span class="badge badge-primary badge-pill">${cat.count}</span>`;
+    categoryList.appendChild(li);
+  });
+</script>
 </body>
 </html>

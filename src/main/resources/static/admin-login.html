@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Login</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(to right, #2e003e 0%, #4b006e 50%, #ff4e84 100%);
+      background-attachment: fixed;
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .card {
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      background: #ffffff;
+      color: #000;
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: #ff4e84;
+      border-color: #ff4e84;
+    }
+
+    .btn-primary:hover {
+      background-color: #d93b70;
+      border-color: #d93b70;
+    }
+
+    .text-center a {
+      color: #ff4e84;
+      font-weight: 500;
+    }
+
+    .text-center a:hover {
+      color: #c53562;
+    }
+
+    .input-group-text {
+      background-color: #f1f1f1;
+      border: none;
+      border-radius: 5px 0 0 5px;
+    }
+
+    .form-control {
+      border-radius: 0 5px 5px 0;
+    }
+
+    .alert-danger {
+      background-color: #ffccd5;
+      color: #9b1c2f;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container d-flex align-items-center justify-content-center vh-100">
+    <div class="card shadow p-4" style="min-width: 350px; max-width: 400px; width: 100%;">
+      <div class="text-center mb-4">
+        <i class="bi bi-shield-lock" style="font-size: 2.5rem; color: #001f3f;"></i>
+        <h3 class="mt-2 text-dark">Admin Login</h3>
+      </div>
+
+      <!-- ✅ This will show error if login fails -->
+      <div class="alert alert-danger d-none" id="error-message"></div>
+
+      <form action="/admin/login" method="POST" novalidate>
+        <div class="mb-3">
+          <label for="username" class="form-label text-dark">Username</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person"></i></span>
+            <input type="text" class="form-control" id="username" name="username" required>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="password" class="form-label text-dark">Password</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+            <input type="password" class="form-control" id="password" name="password" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Login</button>
+      </form>
+
+      <div class="text-center mt-3">
+        <a href="/admin/forgot-password" class="text-decoration-none">Forgot password?</a>
+      </div>
+
+      <div class="text-center mt-4">
+        <p class="text-dark mb-1">Not an admin yet?</p>
+        <a href="/admin-signup.html" class="text-decoration-none"><strong>Sign up as Admin</strong></a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ✅ Show error message if login failed
+    if (window.location.search.includes('error=true')) {
+      const errorMessage = document.getElementById('error-message');
+      errorMessage.classList.remove('d-none');
+      errorMessage.textContent = 'Invalid username or password.';
+    }
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

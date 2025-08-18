@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - InkSphere</title>
+
+  <!-- Bootstrap 5 & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #2e003e, #4b006e, #ff4e84);
+      background-attachment: fixed;
+      color: #fff;
+      padding-top: 70px;
+    }
+
+    .container {
+      background-color: rgba(0, 0, 0, 0.6);
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-weight: 600;
+    }
+
+    table {
+      background-color: #fff;
+      color: #000;
+    }
+
+    .table th {
+      background-color: #343a40;
+      color: #fff;
+    }
+
+    .btn {
+      margin: 2px;
+    }
+
+    .modal-content {
+      color: #000;
+    }
+
+    /* Navbar styles */
+    #topNavbar {
+      background: linear-gradient(to right, #3f0a58, #6d1a82, #b04284);
+      padding: 10px 20px;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+
+    .btn-pink {
+      background-color: #ff4e84;
+      border: none;
+      color: white;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: background-color 0.3s;
+    }
+
+    .btn-pink:hover {
+      background-color: #ff3366;
+    }
+
+    .navbar-brand {
+      font-size: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg" id="topNavbar">
+    <div class="container-fluid justify-content-between">
+      <a class="navbar-brand text-white fw-bold" href="#">InkSphere</a>
+      <div class="d-flex align-items-center">
+        <span class="text-white me-3">Welcome, Admin!</span>
+         <a href="http://localhost:5454/index.html" class="btn btn-pink">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <div class="container">
+    <h1>Admin Dashboard</h1>
+    <div class="mb-3">
+      <label for="categoryFilter" class="form-label">Filter by Category:</label>
+      <select id="categoryFilter" class="form-select" onchange="loadArticles()">
+        <option value="">All</option>
+        <option value="naruto">Naruto</option>
+        
+        <option value="news">News</option>
+        <option value="sports">Sports</option>
+        <option value="tech">Tech</option>
+        <option value="entertainment">Entertainment</option>
+        <option value="health">Health</option>
+        <option value="lifestyle">Lifestyle</option>
+        <option value="cooking">Cooking</option>
+        
+      </select>
+    </div>
+
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Status</th>
+          <th>Approved</th>
+          <th>PDF</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="articlesTable"></tbody>
+    </table>
+  </div>
+
+  <!-- View Modal -->
+  <div class="modal fade" id="viewModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modal-title"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p><strong>Author:</strong> <span id="modal-author"></span></p>
+          <p><strong>Date:</strong> <span id="modal-date"></span></p>
+          <p><strong>Content:</strong></p>
+          <div id="modal-content" style="white-space: pre-wrap;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="modal fade" id="editModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <form id="editForm" onsubmit="submitEdit(event)">
+          <div class="modal-header">
+            <h5 class="modal-title">Edit Article</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="edit-id" />
+            <div class="mb-3">
+              <label>Title:</label>
+              <input type="text" id="edit-title" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label>Category:</label>
+              <input type="text" id="edit-category" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label>Author:</label>
+              <input type="text" id="edit-author" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label>Date:</label>
+              <input type="date" id="edit-date" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label>Content:</label>
+              <textarea id="edit-content" rows="5" class="form-control" required></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-primary">Save</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Section -->
+  <script>
+    async function loadArticles() {
+      const category = document.getElementById("categoryFilter").value;
+      let url = '/api/admin/articles';
+      if (category) url += `?category=${category}`;
+
+      const response = await fetch(url);
+      const articles = await response.json();
+
+      const table = document.getElementById("articlesTable");
+      table.innerHTML = "";
+
+      articles.forEach(article => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${article.title}</td>
+          <td><a href="#" onclick="showDetails(${article.id})">${article.category}</a></td>
+          <td>${article.status || ''}</td>
+          <td>${article.approved ? 'Yes' : 'No'}</td>
+          <td>${article.pdfName ? `<a href="/api/admin/view-pdf/${article.id}" target="_blank">View PDF</a>` : 'No PDF'}</td>
+          <td>
+            <button class="btn btn-success btn-sm" onclick="approve(${article.id})" ${article.approved ? 'disabled' : ''}>Approve</button>
+            <button class="btn btn-danger btn-sm" onclick="reject(${article.id})" ${article.status === 'REJECTED' ? 'disabled' : ''}>Reject</button>
+            <button class="btn btn-warning btn-sm" onclick="openEditModal(${article.id})">Edit</button>
+            <button class="btn btn-outline-danger btn-sm" onclick="deleteArticle(${article.id})">Delete</button>
+            <button class="btn btn-info btn-sm" onclick="postToHome(${article.id})">Post</button>
+          </td>
+        `;
+        table.appendChild(row);
+      });
+    }
+
+    async function approve(id) {
+      await fetch(`/api/admin/approve/${id}`, { method: "POST" });
+      loadArticles();
+    }
+
+    async function reject(id) {
+      await fetch(`/api/admin/reject/${id}`, { method: "POST" });
+      loadArticles();
+    }
+
+    async function deleteArticle(id) {
+      await fetch(`/api/admin/delete/${id}`, { method: "DELETE" });
+      loadArticles();
+    }
+
+    async function postToHome(id) {
+      await fetch(`/api/admin/post/${id}`, { method: "POST" });
+      loadArticles();
+    }
+
+    async function showDetails(id) {
+      const res = await fetch(`/api/admin/article/${id}`);
+      const article = await res.json();
+
+      document.getElementById("modal-title").innerText = article.title;
+      document.getElementById("modal-author").innerText = article.authorName;
+      document.getElementById("modal-date").innerText = article.submissionDate;
+      document.getElementById("modal-content").innerText = article.content;
+
+      const modal = new bootstrap.Modal(document.getElementById('viewModal'));
+      modal.show();
+    }
+
+    async function openEditModal(id) {
+      const res = await fetch(`/api/admin/article/${id}`);
+      const article = await res.json();
+
+      document.getElementById("edit-id").value = article.id;
+      document.getElementById("edit-title").value = article.title;
+      document.getElementById("edit-category").value = article.category;
+      document.getElementById("edit-author").value = article.authorName;
+      document.getElementById("edit-date").value = article.submissionDate;
+      document.getElementById("edit-content").value = article.content;
+
+      const modal = new bootstrap.Modal(document.getElementById('editModal'));
+      modal.show();
+    }
+
+    async function submitEdit(event) {
+      event.preventDefault();
+
+      const id = document.getElementById("edit-id").value;
+      const updatedArticle = {
+        id: parseInt(id),
+        title: document.getElementById("edit-title").value,
+        category: document.getElementById("edit-category").value,
+        authorName: document.getElementById("edit-author").value,
+        submissionDate: document.getElementById("edit-date").value,
+        content: document.getElementById("edit-content").value
+      };
+
+      await fetch(`/api/admin/update/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updatedArticle)
+      });
+
+      const modal = bootstrap.Modal.getInstance(document.getElementById('editModal'));
+      modal.hide();
+      loadArticles();
+    }
+
+    window.onload = loadArticles;
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
